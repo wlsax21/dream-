@@ -110,7 +110,39 @@ body {
   color: #3b4380;
 }
 
-/* [함께] 구름 CSS 자리: 3단계에서 완성본의 구름 CSS를 이 줄 대신 붙여요 */
+/* ----- 구름 장식 (CSS로 그린 구름) ----- */
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 100px;
+  opacity: 0.85;
+  animation: floating 30s linear infinite; /* 옆으로 천천히 흘러감 */
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud1 { width: 200px; height: 60px; top: 20%; left: -220px; }
+.cloud1::before { width: 90px; height: 90px; top: -45px; left: 30px; }
+.cloud1::after  { width: 110px; height: 110px; top: -60px; left: 80px; }
+
+.cloud2 { width: 150px; height: 45px; top: 60%; left: -180px; animation-duration: 40s; animation-delay: -15s; }
+.cloud2::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+.cloud2::after  { width: 80px; height: 80px; top: -45px; left: 60px; }
+
+.cloud3 { width: 250px; height: 70px; top: 75%; left: -270px; animation-duration: 50s; animation-delay: -30s; opacity: 0.6; }
+.cloud3::before { width: 110px; height: 110px; top: -55px; left: 40px; }
+.cloud3::after  { width: 130px; height: 130px; top: -70px; left: 110px; }
+
+@keyframes floating {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 300px)); }
+}
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
@@ -616,4 +648,42 @@ footer {
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
-/* [함께] 모바일 화면 자리: 3단계에서 완성본의 모바일 화면 CSS를 이 줄 대신 붙여요 */
+/* =========================================
+   모바일 화면 (폭 768px 이하)
+   ========================================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .navbar nav a {
+    margin: 0 8px;
+    font-size: 0.9rem;
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+  .fact-list,
+  .two-col,
+  .dream-body {
+    grid-template-columns: 1fr;  /* 2칸 → 1칸 */
+  }
+  .fortune-box,
+  .steps,
+  .dream-search {
+    flex-direction: column;
+  }
+  .lucky-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .step-arrow {
+    transform: rotate(90deg);   /* 화살표를 아래 방향으로 */
+  }
+  .speech-bubble::before {       /* 말풍선 꼬리를 위쪽으로 */
+    left: 50%;
+    top: -18px;
+    transform: translateX(-50%);
+    border: 10px solid transparent;
+    border-bottom: 10px solid #fffaf0;
+  }
+}
