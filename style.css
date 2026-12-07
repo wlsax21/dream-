@@ -164,7 +164,44 @@ body {
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
-/* [가람] 2. 신기한 사실 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+/* ===== 2. 신기한 사실 ===== */
+.fact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  text-align: left;
+}
+
+.fact {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(60, 70, 160, 0.15);
+}
+
+.fact-num {
+  font-family: 'Gaegu', cursive;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #7b83eb;
+  line-height: 1;
+}
+
+.fact h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+
+.fact-src {               /* 출처 (작은 글씨) */
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #6a6fc9;
+  opacity: 0.85;
+}
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
