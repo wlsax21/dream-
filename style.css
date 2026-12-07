@@ -209,7 +209,165 @@ body {
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
-/* [가람] 4. 오늘의 꿈 운세 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+/* ===== 4. 오늘의 꿈 운세 (산신령) ===== */
+.fortune-section {
+  position: relative;
+  padding-bottom: 100px;
+  /* 반짝이는 별 (작은 점들을 배경으로 찍음) */
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 50% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 85% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 92% 55%, #fff, transparent);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { background-position: 0 0; filter: brightness(1); }
+  to   { background-position: 0 0; filter: brightness(1.25); }
+}
+
+.fortune-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 36px;
+}
+
+/* 산신령 (이모지 또는 이미지) */
+.sansin {
+  font-size: 7rem;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  animation: bob 3s ease-in-out infinite; /* 위아래로 둥실둥실 */
+  filter: drop-shadow(0 0 25px rgba(255, 211, 110, 0.6));
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* 말풍선 */
+.speech-bubble {
+  position: relative;
+  max-width: 420px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  padding: 24px 28px;
+  background: #fffaf0;
+  color: var(--text-dark);
+  border-radius: 24px;
+  font-family: 'Gaegu', cursive;
+  font-size: 1.4rem;
+  text-align: left;
+  box-shadow: 0 0 30px rgba(255, 211, 110, 0.4);
+}
+
+.speech-bubble::before {   /* 말풍선 꼬리 */
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 10px solid transparent;
+  border-right: 10px solid #fffaf0;
+}
+
+.fortune-btn {
+  font-size: 1.2rem;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #ffcf5c, #ffa94d);
+  color: var(--night);
+  font-weight: 700;
+}
+
+
+/* 운세 종류 버튼 (총운/학업운/연애운/금전운) */
+.fortune-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.tab {
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tab:hover { background: rgba(255, 255, 255, 0.2); }
+
+.tab.active {                 /* 선택된 버튼 */
+  background: var(--accent);
+  color: var(--night);
+  font-weight: 700;
+}
+
+/* 운세 등급 (대길, 길 ...) */
+.grade {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #b07a00;
+  margin-bottom: 4px;
+}
+
+/* 행운 정보 칸 */
+.lucky-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto 30px;
+}
+
+.lucky-grid[hidden] { display: none; }
+
+.lucky {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.lucky span {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.lucky strong {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.lucky-wide { grid-column: 1 / -1; }   /* 조심할 것: 한 줄 전체 */
+
+/* 운세 문구가 서서히 나타나는 효과 */
+.fade-in {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
