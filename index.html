@@ -52,7 +52,44 @@
 
     <!-- ----- (이 줄은 지우지 마세요) ----- -->
 
-    <!-- [가람] 4. 오늘의 꿈 운세 자리: 완성본의 section을 이 줄 대신 붙여요 -->
+        <!-- ===== 4. 오늘의 꿈 운세 (담당: 홍가람) ===== -->
+    <section id="fortune" class="section fortune-section">
+      <h2 class="section-title">🔮 오늘의 꿈 운세</h2>
+      <p class="section-desc">궁금한 운을 고르고, 산신령님께 여쭤보세요</p>
+
+      <!-- 운세 종류 고르기 -->
+      <div class="fortune-tabs" id="fortune-tabs">
+        <button type="button" class="tab active" data-type="total">🌈 총운</button>
+        <button type="button" class="tab" data-type="study">📚 학업운</button>
+        <button type="button" class="tab" data-type="love">💘 연애운</button>
+        <button type="button" class="tab" data-type="money">💰 금전운</button>
+      </div>
+
+      <div class="fortune-box">
+        <!-- 산신령 캐릭터: 이미지 파일이 있으면 아래 주석을 풀고 이모지 줄을 지우기 -->
+        <!-- <img src="sansin.png" alt="산신령" class="sansin"> -->
+        <div class="sansin" id="sansin">🧙‍♂️</div>
+
+        <div class="speech-bubble">
+          <div>
+            <p class="grade" id="fortune-grade"></p>
+            <p id="fortune-text">허허, 어서 오너라.<br>궁금한 운을 고르고 버튼을 눌러 보거라.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 행운 정보 (운세를 뽑으면 나타남) -->
+      <div class="lucky-grid" id="lucky-grid" hidden>
+        <div class="lucky"><span>🎁 행운의 아이템</span><strong id="lucky-item"></strong></div>
+        <div class="lucky"><span>🎨 행운의 색</span><strong id="lucky-color"></strong></div>
+        <div class="lucky"><span>🔢 행운의 숫자</span><strong id="lucky-number"></strong></div>
+        <div class="lucky"><span>🌙 오늘 밤 꿈 예보</span><strong id="lucky-dream"></strong></div>
+        <div class="lucky lucky-wide"><span>⚠️ 오늘 조심할 것</span><strong id="lucky-warn"></strong></div>
+      </div>
+
+      <button class="btn fortune-btn" id="fortune-btn">✨ 운세 뽑기 ✨</button>
+      <p class="small">※ 산신령님 말씀은 재미로만 들어 주세요</p>
+    </section>
 
     <!-- ----- (이 줄은 지우지 마세요) ----- -->
 
