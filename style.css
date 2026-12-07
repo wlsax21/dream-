@@ -1,0 +1,193 @@
+/* =========================================
+   꿈 해몽 사전 - style.css
+   컨셉: 위는 밝은 낮하늘 → 아래로 갈수록 별이 뜬 밤하늘
+   ========================================= */
+
+/* ----- 자주 쓰는 색깔 모음 (여기만 바꾸면 전체 색이 바뀌어요) ----- */
+:root {
+  --sky-top: #bfe6ff;      /* 맨 위 하늘색 */
+  --sky-mid: #8fb8f0;      /* 중간 하늘색 */
+  --sky-dusk: #6a6fc9;     /* 노을 보라 */
+  --night: #1e2257;        /* 밤하늘 남색 */
+  --night-deep: #0d1033;   /* 가장 어두운 밤 */
+  --card-bg: rgba(255, 255, 255, 0.75); /* 반투명 흰 카드 */
+  --accent: #ffd36e;       /* 포인트 색 (별빛 노랑) */
+  --text-dark: #2b3060;    /* 진한 글자색 */
+  --text-light: #f4f6ff;   /* 밝은 글자색 */
+}
+
+/* ----- 기본 설정 ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* 메뉴 클릭 시 부드럽게 이동 */
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text-dark);
+  line-height: 1.7;
+  /* 페이지 전체 배경: 위에서 아래로 낮 → 밤 그라데이션 */
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top) 0%,
+    var(--sky-mid) 25%,
+    var(--sky-dusk) 50%,
+    var(--night) 72%,
+    var(--night-deep) 100%
+  );
+}
+
+/* ----- 상단 메뉴 ----- */
+.navbar {
+  position: fixed;          /* 스크롤해도 위에 고정 */
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px); /* 뒤가 흐릿하게 비치는 유리 효과 */
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Gaegu', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+.navbar nav a {
+  margin-left: 24px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #5a63d6;
+}
+
+/* ----- 메인 첫 화면 ----- */
+.hero {
+  position: relative;
+  height: 100vh;            /* 화면 전체 높이 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;               /* 구름보다 위에 보이게 */
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #4a5296;
+}
+
+.hero h1 {
+  font-family: 'Gaegu', cursive;
+  font-size: 5rem;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(80, 90, 200, 0.5);
+  margin: 6px 0;
+}
+
+.hero-desc {
+  margin-bottom: 30px;
+  color: #3b4380;
+}
+
+/* [함께] 구름 CSS 자리: 3단계에서 완성본의 구름 CSS를 이 줄 대신 붙여요 */
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* ----- 공통 버튼 ----- */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #7b83eb, #a98bf0);
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(100, 100, 220, 0.35);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(100, 100, 220, 0.5);
+}
+
+/* ----- 섹션 공통 ----- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 110px 24px 60px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Gaegu', cursive;
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+/* 밤하늘 쪽 섹션은 글자를 밝게 */
+#paralysis,
+#fortune {
+  color: var(--text-light);
+}
+
+/* [진아] 1. 꿈 해몽 사전 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* [가람] 2. 신기한 사실 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* [진아] 3. 가위눌림 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* [가람] 4. 오늘의 꿈 운세 CSS 자리: 완성본의 CSS를 이 줄 대신 붙여요 */
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* ----- 하단 ----- */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.footer-note {
+  margin-top: 4px;
+}
+
+/* ----- (이 줄은 지우지 마세요) ----- */
+
+/* [함께] 모바일 화면 자리: 3단계에서 완성본의 모바일 화면 CSS를 이 줄 대신 붙여요 */
