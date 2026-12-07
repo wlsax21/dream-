@@ -648,4 +648,42 @@ footer {
 
 /* ----- (이 줄은 지우지 마세요) ----- */
 
-/* [함께] 모바일 화면 자리: 3단계에서 완성본의 모바일 화면 CSS를 이 줄 대신 붙여요 */
+/* =========================================
+   모바일 화면 (폭 768px 이하)
+   ========================================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .navbar nav a {
+    margin: 0 8px;
+    font-size: 0.9rem;
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+  .fact-list,
+  .two-col,
+  .dream-body {
+    grid-template-columns: 1fr;  /* 2칸 → 1칸 */
+  }
+  .fortune-box,
+  .steps,
+  .dream-search {
+    flex-direction: column;
+  }
+  .lucky-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .step-arrow {
+    transform: rotate(90deg);   /* 화살표를 아래 방향으로 */
+  }
+  .speech-bubble::before {       /* 말풍선 꼬리를 위쪽으로 */
+    left: 50%;
+    top: -18px;
+    transform: translateX(-50%);
+    border: 10px solid transparent;
+    border-bottom: 10px solid #fffaf0;
+  }
+}
