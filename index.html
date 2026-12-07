@@ -40,8 +40,24 @@
 
   <main>
 
-    <!-- [진아] 1. 꿈 해몽 사전 자리: 완성본의 section을 이 줄 대신 붙여요 -->
+        <!-- ===== 1. 꿈 해몽 사전 (담당: 김진아) ===== -->
+    <section id="dictionary" class="section">
+      <h2 class="section-title">📖 꿈 해몽 사전</h2>
+      <p class="section-desc">어젯밤 꾼 꿈을 적어 주세요. 사전에서 맞는 해몽을 찾아 드려요!</p>
 
+      <!-- 검색창: 꿈 내용을 문장으로 써도 됨 (예: "돼지가 집에 들어왔어") -->
+      <form id="dream-form" class="dream-search">
+        <input type="text" id="dream-input" placeholder="예) 시험에 늦어서 뛰어가는 꿈을 꿨어" autocomplete="off">
+        <button type="submit" class="btn">해몽 보기</button>
+      </form>
+
+      <!-- 사전에 있는 꿈 목록 (자바스크립트가 자동으로 버튼을 만들어 줌) -->
+      <p class="chip-label">사전에 있는 꿈 바로 보기</p>
+      <div id="dream-chips" class="chips"></div>
+
+      <!-- 해몽 결과가 나타나는 곳 -->
+      <div id="dream-result" class="dream-result"></div>
+    </section>
     <!-- ----- (이 줄은 지우지 마세요) ----- -->
 
     <!-- [가람] 2. 신기한 사실 자리: 완성본의 section을 이 줄 대신 붙여요 -->
