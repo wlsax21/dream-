@@ -109,7 +109,147 @@
 
     // ----- (이 줄은 지우지 마세요) -----
 
-    // [가람] 오늘의 꿈 운세 자바스크립트 자리: 완성본의 운세 코드를 이 줄 대신 붙여요
+        // =========================================================
+    // 오늘의 꿈 운세 (담당: 홍가람)
+    // 아래 목록의 문장을 바꾸거나, 쉼표로 구분해서 추가하면 돼요
+    // =========================================================
+
+    // 운세 등급 (뒤에 있는 숫자가 클수록 잘 나옴)
+    const grades = [
+      ["🌟 대길 (大吉) - 오늘은 네 세상이니라!", 15],
+      ["😊 길 (吉) - 꽤 괜찮은 하루로구나", 35],
+      ["🙂 소길 (小吉) - 소소한 행복이 있겠구나", 30],
+      ["🌫️ 흐림 - 구름이 좀 끼었으나 곧 걷히리라", 15],
+      ["🍀 반전 - 시작은 별로, 끝은 대박이니라", 5]
+    ];
+
+    // 운세 종류별 산신령 말씀
+    const messages = {
+      total: [
+        "오늘 밤 꾸는 꿈이 좋은 소식을 데려올 것이니라.",
+        "구름이 걷히듯, 고민하던 일이 술술 풀리겠구나.",
+        "오늘은 일찍 자거라. 꿈속에서 귀인을 만날 것이야.",
+        "작은 행운이 문 앞에 와 있구나. 놓치지 말거라.",
+        "생각지 못한 곳에서 맛있는 걸 얻어먹겠구나.",
+        "오랜만에 반가운 사람에게 연락이 올 것이니라.",
+        "무리하지 말고 쉬어 가거라. 쉬는 것도 복이니라.",
+        "오늘 하늘을 한 번 올려다보거라. 기분 좋은 일이 생길 게야.",
+        "엘리베이터가 딱 맞춰 도착하는 날이로구나. 사소하지만 기쁠 것이니라.",
+        "편의점에서 1+1을 발견하겠구나. 오늘의 운은 거기서 다 쓰지 말거라.",
+        "버스를 아슬아슬하게 놓칠 운이 보이는구나. 5분 일찍 나가거라.",
+        "오늘 고른 메뉴가 정답이니라. 망설이지 말고 시키거라.",
+        "누군가 너를 몰래 칭찬하고 있구나. 귀가 간지러워도 참거라.",
+        "길에서 귀여운 강아지를 만나겠구나. 그것이 오늘의 행운이니라."
+      ],
+      study: [
+        "과제 운이 활짝 열렸구나! 오늘 커밋하면 술술 풀릴 것이니라.",
+        "오늘 교수님이 출석을 부르실 것이니라... 지각하지 말거라.",
+        "찍은 문제가 맞을 운이로다. 허나 공부는 하고 찍거라.",
+        "코드에 빨간 줄이 가득해도 겁먹지 말거라. 세미콜론 하나의 문제이니라.",
+        "도서관 명당 자리가 너를 기다리고 있구나.",
+        "팀플 운이 좋구나. 오늘 팀원이 먼저 연락할 것이니라.",
+        "벼락치기의 신이 잠시 너의 편이로다. 단, 오늘 한 번뿐이니라.",
+        "마감 하루 전의 너는 천재가 되리라. 그 전에 시작하면 더 좋고.",
+        "오늘 들은 강의 한 줄이 시험에 나올 것이니라. 필기하거라.",
+        "git push 하기 전에 git pull부터 하거라. 충돌을 피할 것이니라.",
+        "과제 제출 버튼은 마감 1시간 전에 누르거라. 서버는 믿을 것이 못 되느니라.",
+        "에러 메시지를 끝까지 읽으면 답이 보일 것이니라."
+      ],
+      love: [
+        "오늘 스치는 인연이 예사롭지 않구나. 눈을 크게 뜨거라.",
+        "카톡 답장이 평소보다 빨리 올 것이니라.",
+        "머리를 감고 나가거라. 오늘은 그게 중요하니라.",
+        "썸은 용기 있는 자가 차지하는 법이니라. 먼저 말을 걸어 보거라.",
+        "오늘은 사랑보다 우정이 빛나는 날이로다. 친구에게 잘하거라.",
+        "새벽 감성에 보내는 메시지는 아침에 다시 읽고 보내거라.",
+        "꿈에 나온 그 사람... 너를 생각하고 있을지도 모르느니라.",
+        "같은 수업 듣는 누군가가 너를 보고 있구나. 자세를 바르게 하거라.",
+        "오늘은 혼자여도 충분히 빛나는 날이니라.",
+        "좋아하는 노래를 들으며 걸으면 좋은 일이 생길 것이니라.",
+        "인스타 스토리를 올리거라. 기다리던 사람이 볼 것이니라."
+      ],
+      money: [
+        "주머니 속 잊고 있던 돈을 발견하겠구나.",
+        "오늘의 장바구니는 내일 다시 보거라. 지갑이 고마워할 것이니라.",
+        "커피 한 잔 값을 아끼면 큰 복이 되어 돌아오리라.",
+        "돼지꿈을 꾸면 바로 말하지 말고 복권부터 사거라... 농담이니라.",
+        "친구가 밥을 사 줄 운이 보이는구나. 다음엔 네가 사거라.",
+        "배달비 무료 쿠폰이 너를 찾아올 것이니라.",
+        "오늘은 지갑을 닫는 것이 곧 돈을 버는 것이니라.",
+        "알바 운이 좋구나. 손님이 친절할 것이니라.",
+        "잊고 있던 포인트가 쌓여 있을 것이니라. 앱을 확인해 보거라.",
+        "충동구매의 기운이 강하구나. 결제 전 열을 세거라.",
+        "통장 잔고가 생각보다 많을 것이니라... 아니면 미안하구나."
+      ]
+    };
+
+    const items = ["따뜻한 아메리카노", "삼각김밥", "줄 이어폰", "노란 포스트잇", "우산", "초코우유", "보조배터리",
+      "체크무늬 양말", "립밤", "검은 볼펜", "텀블러", "모자", "젤리", "손거울", "학생증", "귤", "인형 키링", "베개"];
+    const colors = ["하늘색", "라벤더", "민트", "레몬색", "복숭아색", "남색", "흰색", "연분홍", "초록", "은색", "주황", "검정"];
+    const dreamForecasts = ["하늘을 나는 꿈", "맛집에서 줄 안 서는 꿈", "시험이 취소되는 꿈", "강아지와 산책하는 꿈",
+      "고양이가 말을 거는 꿈", "구름 위에서 낮잠 자는 꿈", "좋아하는 연예인이 나오는 꿈", "돼지가 집에 들어오는 꿈",
+      "바다에서 수영하는 꿈", "산신령을 다시 만나는 꿈", "꿈인 걸 알아채는 자각몽", "아무 꿈도 안 꾸는 꿀잠"];
+    const warns = ["계단 마지막 칸", "자기 전 야식", "충전 안 된 휴대폰", "알람 끄고 다시 눕기", "단톡방 오타",
+      "새벽 3시의 쇼핑", "저장 안 한 과제 파일", "우산 없이 외출", "뜨거운 국물", "말 실수"];
+
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+
+    function pickGrade() {   // 숫자(가중치)에 따라 등급 뽑기
+      const total = grades.reduce((s, g) => s + g[1], 0);
+      let r = Math.random() * total;
+      for (const g of grades) { r -= g[1]; if (r < 0) return g[0]; }
+      return grades[0][0];
+    }
+
+    let fortuneType = "total";
+    let lastMessage = "";
+
+    // 운세 종류 버튼 누르기
+    document.getElementById("fortune-tabs").addEventListener("click", e => {
+      const tab = e.target.closest(".tab");
+      if (!tab) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      fortuneType = tab.dataset.type;
+    });
+
+    function showFortune() {
+      const text = document.getElementById("fortune-text");
+      const grade = document.getElementById("fortune-grade");
+      const sansin = document.getElementById("sansin");
+
+      // 숨겨진 이벤트: 5% 확률로 산신령님이 졸고 계심
+      if (Math.random() < 0.05) {
+        sansin.textContent = "😴";
+        grade.textContent = "💤 ...";
+        text.textContent = "쿨... 쿨... (산신령님이 졸고 계신다. 다시 눌러 깨워 보자!)";
+        document.getElementById("lucky-grid").hidden = true;
+        return;
+      }
+      sansin.textContent = "🧙‍♂️";
+
+      let msg;
+      do { msg = pick(messages[fortuneType]); } while (msg === lastMessage);
+      lastMessage = msg;
+
+      grade.textContent = pickGrade();
+      text.textContent = msg;
+      document.getElementById("lucky-item").textContent = pick(items);
+      document.getElementById("lucky-color").textContent = pick(colors);
+      document.getElementById("lucky-number").textContent = Math.floor(Math.random() * 45) + 1;
+      document.getElementById("lucky-dream").textContent = pick(dreamForecasts);
+      document.getElementById("lucky-warn").textContent = pick(warns);
+
+      const grid = document.getElementById("lucky-grid");
+      grid.hidden = false;
+      // 문구가 서서히 나타나는 효과
+      [text, grade, grid].forEach(el => {
+        el.classList.remove("fade-in");
+        void el.offsetWidth;   // 애니메이션 다시 시작하기 위한 코드
+        el.classList.add("fade-in");
+      });
+    }
+    document.getElementById("fortune-btn").addEventListener("click", showFortune);
   </script>
 </body>
 </html>
